@@ -32,7 +32,3 @@ MIT. See [LICENSE](LICENSE).
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install or build.
-
-## AI use
-
-This project was built with significant help from AI tools. I came up with the idea, designed the features, tested it and iterated on the results. AI generated or assisted with most of the code.
