@@ -257,7 +257,7 @@ function timeStr(){ return new Date().toLocaleTimeString(); }
 
 function logMsg(msg, color = "#334155"){
   if (!S.lb) return;
-  const d = document.createElement("div"); d.style.marginBottom = "6px"; d.style.color = color; d.innerHTML = `<span style="color:#94a3b8">[${timeStr()}]</span> ${msg}`; S.lb.prepend(d); if (S.lb.children.length > 150) S.lb.removeChild(S.lb.lastChild);
+  const d = document.createElement("div"); d.style.marginBottom = "6px"; d.style.color = color; const t = document.createElement("span"); t.style.color = "#94a3b8"; t.textContent = `[${timeStr()}] `; d.append(t, msg); S.lb.prepend(d); if (S.lb.children.length > 150) S.lb.removeChild(S.lb.lastChild);
 }
 
 function addMemory(type, text){ S.state.mem.push({ type, text, time: timeStr() }); renderMemory(); }
@@ -327,8 +327,8 @@ function analyzeCode(manual = false){ if (!S.cb) return; const src = S.cb.value;
 function runCodeSandbox(){ if (!S.cb) return; const code = S.cb.value; logMsg("Running code…", "#2563eb"); AudioFX.pulse(); try { const logs = []; const customConsole = { log:(...args)=> logs.push(args.join(" ")), error:(...args)=> logs.push("ERR: " + args.join(" ")), warn:(...args)=> logs.push("WARN: " + args.join(" ")) };
   const runnable = new Function("console", code);
   const result = runnable(customConsole);
-  if (logs.length > 0) logs.forEach(l => logMsg(`[Console] ${l}`, "#0f172a"));
-  if (result !== undefined) logMsg(`[Return] ${result}`, "#111827");
+  if (logs.length > 0) logs.forEach(l => logMsg(`[Console] ${l}`, "#e2e8f0"));
+  if (result !== undefined) logMsg(`[Return] ${result}`, "#e2e8f0");
   S.state.bnd = Math.min(1, S.state.bnd + 0.01); addMemory("Run", "Executed code in sandbox.");
  } catch(err) { logMsg(`[Error] ${err.message}`, "#ef4444"); S.state.mut++; adjustTrait("Chaos", 0.05); }
 }
@@ -373,7 +373,7 @@ function init(){ S.cb = document.getElementById("code"); S.lb = document.getElem
   document.getElementById("btn-run").addEventListener("click", runCodeSandbox);
   document.getElementById("preset-select").addEventListener("change", (e)=>{ const val=e.target.value; if (PRESETS[val]){ S.cb.value = PRESETS[val]; logMsg(`Loaded sample: ${val}`, "#475569"); analyzeCode(true); e.target.value = ""; } });
   document.getElementById("btn-analyze").addEventListener("click", ()=> analyzeCode(true));
-  document.getElementById("btn-evolve").addEventListener("click", ()=>{ S.state.ag += 10; S.state.mut += 1; adjustTrait("Curious", 0.08); logMsg("Manual refinement triggered.", "#111827"); addMemory("Action","Refinement triggered"); updateUI(); });
+  document.getElementById("btn-evolve").addEventListener("click", ()=>{ S.state.ag += 10; S.state.mut += 1; adjustTrait("Curious", 0.08); logMsg("Manual refinement triggered.", "#e2e8f0"); addMemory("Action","Refinement triggered"); updateUI(); });
   document.getElementById("btn-speak").addEventListener("click", ()=>{ const lines = S.cb.value.trim().split("\n").length; let msg = ""; if (lines === 0) msg = "No code present. Try a sample."; else if (S.state.mut > 4) msg = "This workspace has many edits."; else if (S.state.cpl > 25) msg = "Complex structure detected."; else msg = "Ready and listening."; logMsg(`Note: "${msg}"`, "#2563eb"); addMemory("Note", msg); adjustTrait("Helpful", 0.04); AudioFX.chirp(); });
   document.getElementById("btn-save").addEventListener("click", saveState);
   document.getElementById("btn-reset").addEventListener("click", ()=>{ if (confirm("Reset this workspace to defaults?")){ localStorage.removeItem("eidolon_state"); localStorage.removeItem("eidolon_code"); location.reload(); } });

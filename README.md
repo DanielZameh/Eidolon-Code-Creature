@@ -1,78 +1,38 @@
-<p align="center">
-  <h1 align="center">EIDOLON</h1>
-  <p align="center">
-    <strong>### Note on Development
-This project was built with significant assistance from AI tools. I came up with the idea, designed the features, tested everything, and iterated on the outputs. The majority of the code was generated/assisted by AI.</strong>
-    <strong>A reactive digital organism embedded inside a zero-dependency web code editor</strong>
-  </p>
-  <p align="center">
-    <a href="#-features"><strong>Explore Features »</strong></a>
-    <br />
-    <br />
-    <img src="https://img.shields.io/badge/License-MIT-amber.svg?style=for-the-badge" alt="License" />
-    <img src="https://img.shields.io/badge/Dependencies-ZERO-success.svg?style=for-the-badge" alt="Dependencies" />
-    <img src="https://img.shields.io/badge/Engine-Web_Audio_%2B_Canvas-blue.svg?style=for-the-badge" alt="Engine" />
-  </p>
-</p>
+# Eidolon
 
----
+A browser code editor with a small canvas creature that reacts to what you write.
 
-## Table of Contents
+![Eidolon running a short script](docs/screenshot.png)
 
-- [Overview](#-overview)
-- [Key Features](#-key-features)
-  - [Visual Core & Rendering](#1-visual-core--rendering)
-  - [Audio & Intelligence](#2-audio--intelligence)
-  - [Sandbox & State](#3-sandbox--state)
-- [How It Works](#-how-it-works)
-- [System Architecture](#-system-architecture)
-- [Quick Start](#-quick-start)
-- [Controls & Actions](#-controls--actions)
-- [License](#-license)
+## Features
 
----
+- Runs JavaScript and prints `console.log` output
+- Counts functions, variables, loops and comments, then changes the creature's mood
+- Grows through eight stages as the project develops
+- Makes sound with the Web Audio API, without audio files
+- Saves code, state and history in `localStorage`
 
-##  Overview
+## How the code affects it
 
-**Eidolon** is an interactive, zero-dependency single-file web application pairing a code editor with a procedural virtual organism. As you write, refactor, or execute JavaScript inside the vessel, Eidolon parses syntax density and structural patterns in real time—dynamically shifting its physical form, mood, acoustic output, and evolutionary state.
+| In the editor | Reaction |
+| --- | --- |
+| More than two loops | Busy mood, chaos rises |
+| More than three functions | Focused mood, order rises |
+| More than two comments | Curious mood |
+| An empty editor | Idle mood |
 
----
+## Good to know
 
-##  Key Features
+Code runs inside the page with `new Function`. It is not a security sandbox, so only run code you trust.
 
-### 1. Visual Core & Rendering
-- **Procedural Blob Organism**: Dynamic 60fps canvas rendering with eye-tracking pupil vectors.
-- **Micro-Particle Dust**: Ambient floating matrix characters reflecting internal state.
-- **Dynamic Orbital Rings**: Multi-tiered reactive rings that scale with evolution stages.
+## License
 
-### 2. Audio & Intelligence
-- **Web Audio API Synthesizer**: Custom oscillator sound engine generating real-time acoustic feedback without static assets.
-- **5-Axis Trait Engine**: Real-time tracking of:
-  - <code>Curiosity</code> • <code>Attachment</code> • <code>Mischief</code> • <code>Order</code> • <code>Entropy</code>
-- **Inner Monologue**: Translates current syntax mood into dynamic internal thoughts.
+MIT. See [LICENSE](LICENSE).
 
-### 3. Sandbox & State
-- **Safe Code Execution**: In-browser sandbox runner with output capture for `console.log`.
-- **Vitality Decay & Devouring**: Organism consumes vessel code to restore vitality (+25%).
-- **LocalStorage Persistence**: Auto-saves state, code, and memory history locally.
+## Run it
 
----
+Open `index.html` in a browser. There is nothing to install or build.
 
-##  How It Works
+## AI use
 
-Eidolon evaluates the structural composition of your code to drive its internal engine:
-
-| Code Signature | Detected Pattern | Organism Reaction |
-| :--- | :--- | :--- |
-| **Functions** | `function`, `=>` | Boosts **Order** • Serene Green Glow • Smooth Outline |
-| **Loops** | `for`, `while`, `do` | Boosts **Entropy** • Sprout Jagged Spikes • Chaotic Red Glow |
-| **Comments** | `//`, `/* */` | Boosts **Curiosity** • Triggers Eye Movements • Deep Monologue |
-| **Blank Vessel** | `0 bytes` | Enters **Dormant** State • Drains Vitality over time |
-| **Code Devouring** | `Act -> Feed` | Consumes 15% of Code • Restores +25% Vitality & Bond |
-
----
-
-##  System Architecture
-
-<details>
-  <summary>🔍 <strong>Click to expand internal component layout</strong></summary>
+This project was built with significant help from AI tools. I came up with the idea, designed the features, tested it and iterated on the results. AI generated or assisted with most of the code.
